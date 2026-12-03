@@ -31,8 +31,10 @@ def shao(poke):
         if a>15:
             wang+=1
     for b in poke:
-        if b<=15 and b not in san:
+        if b<15 and b not in san:
             san.append(b)
+    if 15 in poke and len(san) == 0:
+        san.append(15)
     if wang>=len(san):
         print('可烧')
     else:
@@ -87,6 +89,8 @@ def bijiao(poke1, poke2):
                         del duishouvalue[-1]
                 else:
                     break
+    if len(duishouvalue)==0:
+        return True
 
     
 
@@ -151,6 +155,7 @@ while True:
 
         # --- 核心比较逻辑 ---
         a=bijiao(mevalue,duishouvalue)
+        print(mevalue)
 
 
         # --- 终局判断 ---
