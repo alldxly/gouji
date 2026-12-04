@@ -1,26 +1,36 @@
 import random
 import itertools
 pokedict = {
-    # '4': 4,
-    # '5': 5, '6': 6, '7': 7,
-    # '8': 8, '9': 9,# '10': 10,# 'J': 11,
+    '4': 4,
+    '5': 5, '6': 6, '7': 7,
+    '8': 8, '9': 9,
+    '10': 10,'J': 11,
     'Q': 12,'K': 13,
     'A': 14,'2': 15,'X': 16,
-    # 'D': 17, 'Y': 18,
+    'D': 17, 'Y': 18,
     '3': 3,
 }
-def chushi(num):
-    a = 0
-    pokelist = []
-    while a < num:
-        if a == num - 1 and '3' not in pokelist:
-            pokelist.append('3')
-            break
-        b = random.choice(list(pokedict.keys()))
-        if b == '3' and '3' in pokelist:
+def build_deck():
+    """构建牌池：4 有 18 张，5~15 各 24 张，王各 6 张，3 不入池（发牌时单发）。"""
+    allpoke = []
+    for i in list(pokedict.keys()):
+        if pokedict[i] == 3:
             continue
-        pokelist.append(b)
-        a += 1
+        if pokedict[i] == 4:
+            allpoke.extend([i] * 18)
+        if 4 < pokedict[i] < 16:
+            allpoke.extend([i] * 24)
+        if pokedict[i] > 15:
+            allpoke.extend([i] * 6)
+    return allpoke
+
+
+def chushi(num, deck):
+    """从共享牌池不放回抽取 num 张，并额外补一张 3、一张 4。"""
+    pokelist = random.sample(deck, num)
+    for card in pokelist:
+        deck.remove(card)
+    pokelist.extend(['3', '4'])
     return pokelist
 
 
@@ -230,9 +240,9 @@ def guo(players,deskowner,desk,wutou,secondask):
                 s=players[(deskowner+i)%6]
                 if not s['guo'] and s['number']!=deskowner:
                     return s['number']
-            if secondask:
-                players[(deskowner + 3) % 6]['guo'] = False
-                return (deskowner+3)%6
+            # if secondask:
+            #     players[(deskowner + 3) % 6]['guo'] = False
+            #     return (deskowner+3)%6
             return deskowner
     else:
         if gouji:
@@ -251,9 +261,9 @@ def guo(players,deskowner,desk,wutou,secondask):
             for i in [1,2,3,4,5]:
                 if not players[(deskowner + i) % 6]['guo'] and not players[(deskowner+i)%6]['rank'] :
                     return (deskowner + i)%6
-            if secondask:
-                players[(deskowner + 3) % 6]['guo'] = False
-                return (deskowner+3)%6
+            # if secondask:
+            #     players[(deskowner + 3) % 6]['guo'] = False
+            #     return (deskowner+3)%6
             return deskowner
 
 def rang(players,p):
@@ -265,7 +275,6 @@ def rang(players,p):
     if ranged:
         print(f'{p['number']}号玩家选择让牌,接下来询问{ranged[0]}号玩家')
     return ranged
-
 
 
 
