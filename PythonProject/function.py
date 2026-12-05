@@ -234,37 +234,37 @@ def guo(players,deskowner,desk,wutou,secondask):
     if wutou==None:
         if gouji:
             players[(deskowner+3)%6]['guo']=False
-            return (deskowner+3)%6
+            return (deskowner+3)%6,False
         else:
             for i in range(6):
                 s=players[(deskowner+i)%6]
                 if not s['guo'] and s['number']!=deskowner:
-                    return s['number']
-            # if secondask:
-            #     players[(deskowner + 3) % 6]['guo'] = False
-            #     return (deskowner+3)%6
-            return deskowner
+                    return s['number'],secondask
+            if secondask:
+                players[(deskowner + 3) % 6]['guo'] = False
+                return (deskowner+3)%6,False
+            return deskowner,False
     else:
         if gouji:
             if wutou!=deskowner:
                 if wutou in [(deskowner+1)%6,(deskowner+2)%6] and not players[wutou]['guo']:
-                    return wutou
+                    return wutou,False
                 else:
                     players[(deskowner + 3) % 6]['guo'] = False
-                    return (deskowner+3)%6
+                    return (deskowner+3)%6,False
             else:
                 for i in [1,2,3,4,5]:
                     if not players[(deskowner+i)%6]['guo'] and not players[(deskowner+i)%6]['rank'] :
-                        return (deskowner+i)%6
-                return deskowner
+                        return (deskowner+i)%6,False
+                return deskowner,False
         else:
             for i in [1,2,3,4,5]:
                 if not players[(deskowner + i) % 6]['guo'] and not players[(deskowner+i)%6]['rank'] :
-                    return (deskowner + i)%6
-            # if secondask:
-            #     players[(deskowner + 3) % 6]['guo'] = False
-            #     return (deskowner+3)%6
-            return deskowner
+                    return (deskowner + i)%6,secondask
+            if secondask:
+                players[(deskowner + 3) % 6]['guo'] = False
+                return (deskowner+3)%6,False
+            return deskowner,False
 
 def rang(players,p):
     ranged=[]
