@@ -169,13 +169,13 @@ try:
                                 if s['number'] in [(p['number'] + 1) % 6, (p['number'] + 2) % 6]:
                                     s['guo'] = True
                     if not shao and not shaoing:
-                        curidx = f.guo(players, deskowner, desk, wutou, secondask)
+                        curidx,secondask= f.guo(players, deskowner, desk, wutou, secondask)
                     if shaoing != None and not shao:
                         shao = True
                         curidx = p['oppose']
                 else:
                     print(f"👉 {p['number']}号 出牌: {played}")
-                    curidx = f.guo(players, deskowner, desk, wutou, secondask)
+                    curidx,secondask = f.guo(players, deskowner, desk, wutou, secondask)
             else:
                 if deskowner == p['oppose']:
                     ranged = f.rang(players, p)
@@ -272,7 +272,7 @@ try:
                                     if s['number'] in [(p['number'] + 1) % 6, (p['number'] + 2) % 6]:
                                         s['guo'] = True
                         if not shao and not shaoing:
-                            curidx = f.guo(players, deskowner, desk, wutou, secondask)
+                            curidx,secondask = f.guo(players, deskowner, desk, wutou, secondask)
                         if shaoing != None and not shao:
                             shao = True
                             curidx = p['oppose']
@@ -281,7 +281,7 @@ try:
 
                     else:
                         print(f"👉 {p['number']}号 管上了: {played}")
-                        curidx = f.guo(players, deskowner, desk, wutou, secondask)
+                        curidx,secondask = f.guo(players, deskowner, desk, wutou, secondask)
                 else:
                     print(f"👉 {p['number']}号 管不上，过牌。")
                     p['guo'] = True
@@ -296,7 +296,7 @@ try:
                             print(f'{ranging}号重新获得出牌权')
                             continue
                     dianing, goujiing = f.isGouji(desk)
-                    curidx = f.guo(players, deskowner, desk, wutou, secondask)
+                    curidx ,secondask= f.guo(players, deskowner, desk, wutou, secondask)
                     if deskowner is not None and goujiing:
                         print(f"{deskowner}号获得出牌权。")
                         for n in players:
@@ -305,7 +305,7 @@ try:
                         curidx = deskowner
 
                     else:
-                        curidx = f.guo(players, deskowner, desk, wutou, secondask)
+                        curidx,secondask = f.guo(players, deskowner, desk, wutou, secondask)
                         if curidx == deskowner:
                             print(f"{deskowner}号获得出牌权。")
                             for n in players:
@@ -373,18 +373,18 @@ try:
                                         s['guo'] = True
                     else:
 
-                        curidx = f.guo(players, deskowner, desk, wutou, secondask)
+                        curidx,secondask = f.guo(players, deskowner, desk, wutou, secondask)
 
                     if shaoing != None and not shao:
                         shao = True
-                        curidx = f.guo(players, deskowner, desk, wutou, secondask)
+                        curidx,secondask= f.guo(players, deskowner, desk, wutou, secondask)
                     if not shaoing and not shao:
-                        curidx = f.guo(players, deskowner, desk, wutou, secondask)
+                        curidx ,secondask= f.guo(players, deskowner, desk, wutou, secondask)
 
 
                 else:
                     print(f"👉 {p['number']}号 出牌: {played}")
-                    curidx = f.guo(players, deskowner, desk, wutou, secondask)
+                    curidx,secondask = f.guo(players, deskowner, desk, wutou, secondask)
 
             else:
                 if deskowner == p['oppose']:
@@ -488,18 +488,18 @@ try:
 
 
                         else:
-                            curidx = f.guo(players, deskowner, desk, wutou, secondask)
+                            curidx ,secondask= f.guo(players, deskowner, desk, wutou, secondask)
 
                         if shaoing != None and not shao:
                             shao = True
-                            curidx = f.guo(players, deskowner, desk, wutou, secondask)
+                            curidx ,secondask= f.guo(players, deskowner, desk, wutou, secondask)
                         if not shaoing and not shao:
-                            curidx = f.guo(players, deskowner, desk, wutou, secondask)
+                            curidx,secondask = f.guo(players, deskowner, desk, wutou, secondask)
 
 
                     else:
                         print(f"👉 {p['number']}号 管上了: {played}")
-                        curidx = f.guo(players, deskowner, desk, wutou, secondask)
+                        curidx ,secondask= f.guo(players, deskowner, desk, wutou, secondask)
                 else:
                     dianing, goujiing = f.isGouji(lastcards)
                     p['guo'] = True
@@ -536,7 +536,7 @@ try:
                                     for i in players:
                                         i['rang'], i['guo'] = False, False
                         else:
-                            curidx = f.guo(players, deskowner, desk, wutou, secondask)
+                            curidx,secondask = f.guo(players, deskowner, desk, wutou, secondask)
                             if curidx == deskowner:
                                 print(f'{curidx}号获得出牌权')
                                 for m in players:
@@ -548,7 +548,7 @@ try:
 
                     else:
 
-                        curidx = f.guo(players, deskowner, desk, wutou, secondask)
+                        curidx ,secondask= f.guo(players, deskowner, desk, wutou, secondask)
                         if curidx == deskowner:
                             print(f'{curidx}号获得出牌权')
                             for m in players:
