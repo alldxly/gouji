@@ -216,7 +216,7 @@ try:
 
                 played = f.chupai(desk, curhand)
                 if played:
-                    if players[players[deskowner]['oppose']]['guo']:
+                    if players[p['oppose']]['guo']:
                         secondask = True
                     if rang:
                         if p['oppose'] != deskowner:
@@ -427,7 +427,7 @@ try:
 
                 played = f.chupai(desk, curhand)
                 if played:
-                    if players[players[deskowner]['oppose']]['guo']:
+                    if players[p['oppose']]['guo']:
                         secondask = True
                     print(f"{curidx}号出牌前 rang状态:", [(i['number'], i['rang'], i['guo']) for i in players])
                     if rang:
